@@ -1,0 +1,179 @@
+/* WooCommerce → HomeVisioner. Loaded on that page only; no external assets. */
+
+.homevisioner-admin {
+	max-width: 960px;
+}
+
+.homevisioner-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	box-sizing: border-box;
+	padding: 20px 24px;
+}
+
+.homevisioner-hero {
+	margin-top: 16px;
+	padding: 28px 32px;
+	border-top: 4px solid #2b4bee;
+	background: linear-gradient(180deg, #f5f7ff 0%, #fff 70%);
+}
+
+.homevisioner-hero h2 {
+	margin: 4px 0 8px;
+	font-size: 1.6em;
+	line-height: 1.3;
+}
+
+.homevisioner-hero > p {
+	max-width: 620px;
+	font-size: 14px;
+	color: #50575e;
+}
+
+.homevisioner-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 2px 10px 2px 6px;
+	border-radius: 999px;
+	background: #edfaef;
+	color: #00611c;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.homevisioner-status .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.homevisioner-actions {
+	margin: 20px 0 8px;
+}
+
+.homevisioner-actions .button-hero {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: #2b4bee;
+	border-color: #2b4bee;
+}
+
+.homevisioner-actions .button-hero:hover,
+.homevisioner-actions .button-hero:focus {
+	background: #243fcc;
+	border-color: #243fcc;
+}
+
+.homevisioner-actions .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+
+.homevisioner-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 18px;
+	margin: 12px 0 0;
+}
+
+.homevisioner-links li {
+	margin: 0;
+}
+
+.homevisioner-links a {
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.homevisioner-links a::after {
+	content: "\2197";
+	margin-left: 3px;
+	font-size: 11px;
+}
+
+.homevisioner-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.homevisioner-stat p {
+	margin: 0;
+}
+
+.homevisioner-eyebrow {
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.homevisioner-stat .homevisioner-value {
+	margin: 6px 0 4px;
+	color: #1d2327;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.homevisioner-label {
+	color: #1d2327;
+	font-size: 13px;
+}
+
+.homevisioner-stat .homevisioner-note {
+	margin-top: 6px;
+	color: #646970;
+	font-size: 12px;
+}
+
+/* A native <progress>, so its value needs no inline style. */
+.homevisioner-meter {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	overflow: hidden;
+	width: 100%;
+	height: 6px;
+	margin-top: 10px;
+	border: 0;
+	border-radius: 999px;
+	background: #e6e9f8;
+	color: #2b4bee;
+}
+
+.homevisioner-meter::-webkit-progress-bar {
+	border-radius: 999px;
+	background: #e6e9f8;
+}
+
+.homevisioner-meter::-webkit-progress-value {
+	border-radius: 999px;
+	background: #2b4bee;
+}
+
+.homevisioner-meter::-moz-progress-bar {
+	border-radius: 999px;
+	background: #2b4bee;
+}
+
+.homevisioner-quiet {
+	margin-top: 16px;
+	color: #646970;
+}
+
+.homevisioner-disconnect {
+	margin-top: 28px;
+}
+
+.homevisioner-admin .notice.inline {
+	margin: 16px 0 0;
+}

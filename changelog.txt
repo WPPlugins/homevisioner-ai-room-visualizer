@@ -1,0 +1,9 @@
+*** HomeVisioner: AI Room Visualizer Changelog ***
+
+2026-11-12 - version 0.1.1
+* WooCommerce → HomeVisioner is now a summary page (plan, usage, last 30 days) with an Open HomeVisioner button. The HomeVisioner panel opens in a new tab on panel.homevisioner.com, signed in through a one-time link from WordPress, instead of inside a frame in WP admin.
+* Quick links open the panel's Products, Settings, Analytics and Billing pages directly.
+* Translations are no longer bundled with the plugin; WordPress loads them from translate.wordpress.org.
+
+2026-11-08 - version 0.1.0
+* First release: connect the store with a read-only WooCommerce REST API key, the "See it in your room" button on single product pages (including variable products) with add to cart from the result, the HomeVisioner screens in WooCommerce → HomeVisioner, disconnect and uninstall clean-up, Turkish translation.
