@@ -13,7 +13,7 @@ if ( ! defined( 'HOMEVISIONER_SERVICE_URL' ) ) {
 	define( 'HOMEVISIONER_SERVICE_URL', 'https://panel.homevisioner.com' );
 }
 if ( ! defined( 'HOMEVISIONER_WC_VERSION' ) ) {
-	define( 'HOMEVISIONER_WC_VERSION', '0.1.1' );
+	define( 'HOMEVISIONER_WC_VERSION', '1.0.0' );
 }
 
 require_once __DIR__ . '/includes/class-homevisioner-connection.php';

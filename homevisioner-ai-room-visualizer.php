@@ -3,7 +3,7 @@
  * Plugin Name:          HomeVisioner: AI Room Visualizer
  * Plugin URI:           https://www.homevisioner.com/woocommerce
  * Description:          Let shoppers see your products in their own room. Adds a "See it in your room" button to product pages and a HomeVisioner page to WooCommerce.
- * Version:              0.1.1
+ * Version:              1.0.0
  * Requires at least:    6.3
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -26,7 +26,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HOMEVISIONER_WC_VERSION', '0.1.1' );
+define( 'HOMEVISIONER_WC_VERSION', '1.0.0' );
 define( 'HOMEVISIONER_WC_FILE', __FILE__ );
 define( 'HOMEVISIONER_WC_DIR', plugin_dir_path( __FILE__ ) );
 

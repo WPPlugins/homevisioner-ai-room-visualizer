@@ -2,10 +2,10 @@
 Contributors: homevisioner
 Tags: room visualizer, woocommerce, furniture, home decor, ai
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 0.1.1
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -153,6 +153,9 @@ See the [WooCommerce FAQ on our website](https://www.homevisioner.com/woocommerc
 
 == Changelog ==
 
+= 1.0.0 – 2026-11-19 =
+* First stable release. It works exactly as 0.1.1 did; nothing changes for your store when you update.
+
 = 0.1.1 – 2026-11-12 =
 * WooCommerce → HomeVisioner is now a summary page (plan, usage, last 30 days) with an Open HomeVisioner button. The HomeVisioner panel opens in a new tab on panel.homevisioner.com, signed in through a one-time link from WordPress, instead of inside a frame in WP admin.
 * Quick links open the panel's Products, Settings, Analytics and Billing pages directly.
@@ -163,5 +166,5 @@ See the [WooCommerce FAQ on our website](https://www.homevisioner.com/woocommerc
 
 == Upgrade Notice ==
 
-= 0.1.1 =
-The HomeVisioner panel now opens in its own tab, signed in from WordPress, with a summary of your plan and usage in WooCommerce → HomeVisioner.
+= 1.0.0 =
+First stable release. Nothing changes in how the plugin works, so the update is safe to install.

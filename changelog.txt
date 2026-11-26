@@ -1,5 +1,8 @@
 *** HomeVisioner: AI Room Visualizer Changelog ***
 
+2026-11-19 - version 1.0.0
+* First stable release. It works exactly as 0.1.1 did; nothing changes for your store when you update.
+
 2026-11-12 - version 0.1.1
 * WooCommerce → HomeVisioner is now a summary page (plan, usage, last 30 days) with an Open HomeVisioner button. The HomeVisioner panel opens in a new tab on panel.homevisioner.com, signed in through a one-time link from WordPress, instead of inside a frame in WP admin.
 * Quick links open the panel's Products, Settings, Analytics and Billing pages directly.
