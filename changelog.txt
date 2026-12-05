@@ -1,5 +1,9 @@
 *** HomeVisioner: AI Room Visualizer Changelog ***
 
+2026-12-05 - version 1.0.1
+* Fixed: the "See it in your room" button was missing for visitors on stores that use WP Rocket (or another plugin that minifies JavaScript). The optimised copy of the HomeVisioner script lost the store's connection details, so the button showed only to logged-in administrators. The script is now excluded from minification and no longer depends on its own address. If the button is still missing after updating, clear your cache plugin's cache once.
+* The shopper's button and window now also speak Hungarian (23 languages).
+
 2026-11-19 - version 1.0.0
 * First stable release. It works exactly as 0.1.1 did; nothing changes for your store when you update.
 

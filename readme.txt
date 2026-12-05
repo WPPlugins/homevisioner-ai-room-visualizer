@@ -5,7 +5,7 @@ Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 8.0
@@ -135,7 +135,7 @@ The HomeVisioner panel runs on its own site, panel.homevisioner.com. It opens al
 
 = Which languages does it support? =
 
-The shopper's button and window speak 22 languages and the HomeVisioner panel 18, following your store's language.
+The shopper's button and window speak 23 languages and the HomeVisioner panel 18, following your store's language.
 
 = Where can I find more answers? =
 
@@ -153,6 +153,10 @@ See the [WooCommerce FAQ on our website](https://www.homevisioner.com/woocommerc
 
 == Changelog ==
 
+= 1.0.1 – 2026-12-05 =
+* Fixed: the "See it in your room" button was missing for visitors on stores that use WP Rocket (or another plugin that minifies JavaScript). The optimised copy of the HomeVisioner script lost the store's connection details, so the button showed only to logged-in administrators. The script is now excluded from minification and no longer depends on its own address. If the button is still missing after updating, clear your cache plugin's cache once.
+* The shopper's button and window now also speak Hungarian (23 languages).
+
 = 1.0.0 – 2026-11-19 =
 * First stable release. It works exactly as 0.1.1 did; nothing changes for your store when you update.
 
@@ -165,6 +169,9 @@ See the [WooCommerce FAQ on our website](https://www.homevisioner.com/woocommerc
 * First release: connect the store with a read-only WooCommerce REST API key, the "See it in your room" button on single product pages (including variable products) with add to cart from the result, the HomeVisioner screens in WooCommerce → HomeVisioner, disconnect and uninstall clean-up, Turkish translation.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Fixes the button not showing to visitors on stores that use WP Rocket or another JavaScript minifier. Recommended for every store with a caching plugin.
 
 = 1.0.0 =
 First stable release. Nothing changes in how the plugin works, so the update is safe to install.

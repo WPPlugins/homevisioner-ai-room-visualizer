@@ -17,6 +17,15 @@ defined( 'ABSPATH' ) || exit;
  * the product from the `#homevisioner-product` JSON block printed here, and the chosen variation from WooCommerce's own
  * `found_variation` event. The service resolves the id again under the store's
  * REST key before generating anything, so the block is a claim, not a fact.
+ *
+ * The script's URL carries the store's public storefront token, and the widget
+ * talks to the origin that served it. A JavaScript optimiser can rewrite that
+ * URL: WP Rocket's "Minify JavaScript" copies the file into the shop's own
+ * cache and drops the query string, after which the widget knew neither and
+ * showed no button to any visitor who was not logged in. Two defences, both
+ * needed: the tag asks optimisers to leave it alone (exclude_from_minify(),
+ * script_tag()), and a `#homevisioner-config` JSON block repeats the
+ * token and the service origin for the widget to fall back on (print_config()).
  */
 final class HomeVisioner_Storefront {
 
@@ -27,7 +36,75 @@ final class HomeVisioner_Storefront {
 	 */
 	public static function register() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
+		// Priority 5: above the footer scripts, which WordPress prints at 20.
+		add_action( 'wp_footer', array( __CLASS__, 'print_config' ), 5 );
 		add_action( 'wp_footer', array( __CLASS__, 'print_product' ), 5 );
+		add_filter( 'script_loader_tag', array( __CLASS__, 'script_tag' ), 10, 2 );
+		// WP Rocket: keep the file at the service instead of a local minified copy.
+		add_filter( 'rocket_minify_excluded_external_js', array( __CLASS__, 'exclude_from_minify' ) );
+		add_filter( 'rocket_exclude_js', array( __CLASS__, 'exclude_from_minify' ) );
+	}
+
+	/**
+	 * Marks the widget's tag for the optimisers that read a tag attribute:
+	 * `data-no-minify` (WP Rocket), `data-no-optimize` (LiteSpeed Cache). The
+	 * script may still be deferred or delayed; only its URL has to survive.
+	 *
+	 * @param string $tag    The script tag WordPress is about to print.
+	 * @param string $handle The handle it was enqueued under.
+	 * @return string
+	 */
+	public static function script_tag( $tag, $handle ) {
+		if ( self::HANDLE !== $handle || ! is_string( $tag ) || false !== strpos( $tag, 'data-no-minify' ) ) {
+			return $tag;
+		}
+		$marked = preg_replace( '/\ssrc=/', ' data-no-minify="1" data-no-optimize="1" src=', $tag, 1 );
+		return is_string( $marked ) ? $marked : $tag;
+	}
+
+	/**
+	 * Adds the service's host to WP Rocket's lists of JavaScript it does not
+	 * minify or combine.
+	 *
+	 * @param array $excluded Hosts or URL patterns already excluded.
+	 * @return array
+	 */
+	public static function exclude_from_minify( $excluded ) {
+		$host = (string) wp_parse_url( HomeVisioner_Connection::service_url(), PHP_URL_HOST );
+		if ( '' === $host ) {
+			return $excluded;
+		}
+		$excluded   = is_array( $excluded ) ? $excluded : array();
+		$excluded[] = $host;
+		return $excluded;
+	}
+
+	/**
+	 * Prints the `#homevisioner-config` JSON block: the storefront token and the
+	 * service origin, for a widget whose own URL no longer says them. The token
+	 * is public by construction (it is in the script URL too) and identifies the
+	 * store rather than authorising anything.
+	 */
+	public static function print_config() {
+		$service = HomeVisioner_Connection::service_url();
+		if ( ! self::current_product() || '' === $service ) {
+			return;
+		}
+		$connection = HomeVisioner_Connection::get();
+
+		wp_print_inline_script_tag(
+			(string) wp_json_encode(
+				array(
+					'token' => (string) $connection['storefront_token'],
+					'api'   => $service,
+				),
+				JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES
+			),
+			array(
+				'type' => 'application/json',
+				'id'   => 'homevisioner-config',
+			)
+		);
 	}
 
 	/**
